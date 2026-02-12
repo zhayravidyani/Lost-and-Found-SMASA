@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Lost & Found • SMA Negeri 1 Magetan</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Poppins untuk kesan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fdf5f5;  /* warna latar putih kemerahan lembut */
+            color: #2d2d2d;
+            line-height: 1.5;
+            padding: 16px;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px 28px 20px 20px;
+            box-shadow: 0 15px 30px rgba(128, 0, 0, 0.12);
+            overflow: hidden;
+            border: 1px solid #f0d1d1;
+        }
+
+        /* HEADER MAROON */
+        header {
+            background: #800000;  /* maroon tua khas */
+            background: linear-gradient(145deg, #800000 0%, #a04545 100%);
+            color: white;
+            padding: 24px 24px 20px 24px;
+            text-align: center;
+            border-bottom: 5px solid #ffd966; /* aksen emas SMA */
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .logo h1 i {
+            margin-right: 12px;
+            color: #FFD700;
+        }
+
+        .logo p {
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+            margin-top: 12px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* panel toggle hilang/ditemukan */
+        .toggle-panel {
+            background: #fff1f0;
+            padding: 18px 18px 10px 18px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            border-bottom: 2px solid #e6c3c3;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            background: white;
+            border: 2px solid #b87373;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #5c3a3a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.25s;
+            box-shadow: 0 3px 5px rgba(128,0,0,0.05);
+        }
+
+        .toggle-btn i {
+            font-size: 1.2rem;
+            color: #800000;
+        }
+
+        .toggle-btn.active {
+            background: #800000;
+            color: white;
+            border-color: #800000;
+        }
+
+        .toggle-btn.active i {
+            color: white;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            padding: 24px 22px;
+            background: white;
+        }
+
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #800000;
+            border-bottom: 3px solid #800000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-title i {
+            font-size: 1.6rem;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #4d1f1f;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.8px solid #eac1c1;
+            border-radius: 16px;
+            font-size: 1rem;
+            background: #fffaf9;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #800000;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(128,0,0,0.08);
+            background: white;
+        }
+
+        .btn-submit {
+            background: #800000;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #a75252;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            background: #a52a2a;
+            transform: scale(1.01);
+            box-shadow: 0 8px 18px rgba(128,0,0,0.2);
+        }
+
+        /* Daftar Barang */
+        .list-section {
+            padding: 10px 22px 30px 22px;
+            background: #fff6f6;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            color: #800000;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+        }
+
+        .badge-count {
+            background: #800000;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Kartu barang */
+        .item-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 12px solid #800000;
+            box-shadow: 0 5px 12px rgba(80, 0, 0, 0.1);
+            transition: 0.2s;
+            border: 1px solid #eedbdb;
+            border-left-width: 12px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .item-card.lost {
+            border-left-color: #b22222; /* merah maroon lebih terang untuk hilang */
+            background: #fffefe;
+        }
+
+        .item-card.found {
+            border-left-color: #2e5c4b; /* hijau tua untuk ditemukan (beda warna) */
+        }
+
+        .item-tag {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: #800000;
+            color: white;
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .item-card.found .item-tag {
+            background: #2e5c4b;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #381c1c;
+            margin-bottom: 8px;
+            padding-right: 80px;
+        }
+
+        .item-desc {
+            color: #4d3a3a;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            color: #5c4a4a;
+            font-size: 0.85rem;
+            border-top: 1px dashed #e2cfcf;
+            padding-top: 14px;
+        }
+
+        .item-meta i {
+            margin-right: 5px;
+            color: #800000;
+            width: 18px;
+        }
+
+        .btn-delete {
+            background: none;
+            border: 1.5px solid #dbb8b8;
+            padding: 8px 0;
+            border-radius: 30px;
+            color: #6b3a3a;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #ffe3e3;
+            border-color: #b15555;
+            color: #a00;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: #ffeded;
+            border-radius: 24px;
+            color: #774343;
+            font-weight: 500;
+            border: 2px dashed #c99a9a;
+        }
+
+        .footer {
+            background: #800000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer i {
+            color: #ffd966;
+        }
+
+        /* Reset kecil */
+        button {
+            background: none;
+            border: none;
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%23800000"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER MAROON SMA N 1 MAGETAN -->
+        <header>
+            <div class="logo">
+                <h1><i class="fas fa-search"></i> LOST & FOUND</h1>
+                <p>SMA Negeri 1 Magetan • <i class="fas fa-map-pin"></i> Jl. Monginsidi No. 24, Magetan, Jawa Timur</p>
+            </div>
+        </header>
+
+        <!-- MAIN APP -->
+        <div id="app">
+            <!-- TOGGLE HILANG / DITEMUKAN -->
+            <div class="toggle-panel">
+                <button id="btnLost" class="toggle-btn active"><i class="fas fa-frown"></i> Lapor Hilang</button>
+                <button id="btnFound" class="toggle-btn"><i class="fas fa-smile"></i> Lapor Ditemukan</button>
+            </div>
+
+            <!-- FORM LAPORAN -->
+            <div class="form-section">
+                <div class="form-title">
+                    <i class="fas fa-pen-to-square" id="formIcon"></i>
+                    <span id="formTitle">Tambah Barang Hilang</span>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-tag"></i> Nama Barang</label>
+                    <input type="text" id="itemName" placeholder="Contoh: Tas Ransel Hitam" maxlength="50">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-align-left"></i> Deskripsi / Ciri-ciri</label>
+                    <textarea id="itemDesc" rows="2" placeholder="Warna, merek, ciri khusus..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-location-dot"></i> Lokasi</label>
+                    <input type="text" id="itemLocation" placeholder="Contoh: Kantin, Lab Biologi, Lapangan">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-calendar"></i> Tanggal</label>
+                    <input type="date" id="itemDate">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Nama Pelapor</label>
+                    <input type="text" id="itemReporter" placeholder="Nama / kelas (opsional)">
+                </div>
+                <button class="btn-submit" id="submitBtn">
+                    <i class="fas fa-plus-circle"></i> Laporkan Barang
+                </button>
+            </div>
+
+            <!-- DAFTAR BARANG HILANG & DITEMUKAN -->
+            <div class="list-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-box-open"></i> <span id="listTitle">Barang Hilang</span></h2>
+                    <span class="badge-count" id="itemCount">0</span>
+                </div>
+                <!-- GRID KARTU -->
+                <div id="cardGrid" class="card-grid">
+                    <!-- Akan diisi javascript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <i class="fas fa-shield-alt"></i> SMA Negeri 1 Magetan • Sistem Informasi Barang Hilang dan Temuan 
+            <br> <span style="opacity:0.9;">© 2025 – Kejujuran & Kepedulian</span>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        "use strict";
+
+        // =============== STATE =================
+        let items = [];
+        let currentType = 'lost';
+
+        // ============= ELEMEN DOM ==============
+        const btnLost = document.getElementById('btnLost');
+        const btnFound = document.getElementById('btnFound');
+        const formTitle = document.getElementById('formTitle');
+        const formIcon = document.getElementById('formIcon');
+        const listTitle = document.getElementById('listTitle');
+        const itemCountSpan = document.getElementById('itemCount');
+        const cardGrid = document.getElementById('cardGrid');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Input fields
+        const inpName = document.getElementById('itemName');
+        const inpDesc = document.getElementById('itemDesc');
+        const inpLocation = document.getElementById('itemLocation');
+        const inpDate = document.getElementById('itemDate');
+        const inpReporter = document.getElementById('itemReporter');
+
+        // ============= AMBIL DATA DARI SPREADSHEET =============
+        function loadItemsFromServer() {
+            google.script.run
+                .withSuccessHandler(function(serverItems) {
+                    items = serverItems;
+                    renderItems();
+                    console.log('Data loaded:', items.length);
+                })
+                .withFailureHandler(function(error) {
+                    console.error('Failed to load data:', error);
+                    items = [];
+                    renderItems();
+                    alert('Gagal memuat data dari server. Coba refresh.');
+                })
+                .getAllItems();
+        }
+
+        // ============= RENDER DAFTAR =============
+        function renderItems() {
+            // Filter items berdasarkan currentType
+            const filtered = items.filter(item => item.type === currentType);
+            const count = filtered.length;
+            itemCountSpan.innerText = count;
+
+            // Update judul list dan form
+            if (currentType === 'lost') {
+                listTitle.innerText = 'Barang Hilang';
+                formTitle.innerText = 'Tambah Barang Hilang';
+                formIcon.className = 'fas fa-frown';
+            } else {
+                listTitle.innerText = 'Barang Ditemukan';
+                formTitle.innerText = 'Tambah Barang Ditemukan';
+                formIcon.className = 'fas fa-smile';
+            }
+
+            // Render grid
+            if (filtered.length === 0) {
+                cardGrid.innerHTML = `<div class="empty-message"><i class="fas fa-inbox" style="font-size:2rem; margin-bottom:12px; display:block;"></i>Belum ada laporan barang ${currentType === 'lost' ? 'hilang' : 'ditemukan'}.</div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(item => {
+                const typeLabel = item.type === 'lost' ? 'HILANG' : 'DITEMUKAN';
+                const cardClass = item.type === 'lost' ? 'item-card lost' : 'item-card found';
+                const dateStr = item.date ? item.date.replace(/-/g, '/') : 'Tidak ada tanggal';
+                
+                html += `
+                    <div class="${cardClass}" data-id="${item.id}">
+                        <span class="item-tag"><i class="${item.type === 'lost' ? 'fas fa-question' : 'fas fa-check'}"></i> ${typeLabel}</span>
+                        <div class="item-name">${escapeHTML(item.name)}</div>
+                        <div class="item-desc"><i class="fas fa-pen"></i> ${escapeHTML(item.desc || 'Tidak ada deskripsi')}</div>
+                        <div class="item-meta">
+                            <span><i class="fas fa-location-dot"></i> ${escapeHTML(item.location || 'Lokasi?')}</span>
+                            <span><i class="fas fa-calendar"></i> ${escapeHTML(dateStr)}</span>
+                            <span><i class="fas fa-user"></i> ${escapeHTML(item.reporter || 'Anonim')}</span>
+                        </div>
+                        <button class="btn-delete" onclick="deleteItem('${item.id}')">
+                            <i class="fas fa-trash-alt"></i> Tandai selesai / hapus
+                        </button>
+                    </div>
+                `;
+            });
+            cardGrid.innerHTML = html;
+        }
+
+        // ============= HAPUS ITEM ============
+        window.deleteItem = function(id) {
+            if (confirm('Tandai barang ini sudah selesai? (akan dihapus)')) {
+                google.script.run
+                    .withSuccessHandler(function(response) {
+                        if (response.success) {
+                            // Hapus dari array lokal
+                            items = items.filter(item => item.id !== id);
+                            renderItems();
+                        } else {
+                            alert('Gagal menghapus: ' + response.message);
+                        }
+                    })
+                    .withFailureHandler(function(error) {
+                        alert('Gagal menghapus data: ' + error.message);
+                    })
+                    .deleteItem(id);
+            }
+        }
+
+        // ============= TAMBAH ITEM ============
+        function addItem(e) {
+            e.preventDefault();
+
+            const name = inpName.value.trim();
+            const desc = inpDesc.value.trim();
+            const location = inpLocation.value.trim();
+            let date = inpDate.value;
+            const reporter = inpReporter.value.trim();
+
+            if (!name) {
+                alert('Nama barang harus diisi!');
+                return;
+            }
+
+            // jika tidak isi tanggal, gunakan hari ini
+            if (!date) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                date = `${yyyy}-${mm}-${dd}`;
+            }
+
+            const newItem = {
+                type: currentType,
+                name: name,
+                desc: desc || 'Tidak ada deskripsi',
+                location: location || 'Tidak disebutkan',
+                date: date,
+                reporter: reporter || 'Anonim'
+            };
+
+            // Kirim ke server
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    if (response.success) {
+                        // Set ID dari response, lalu tambahkan ke array
+                        newItem.id = response.id;
+                        items.push(newItem);
+                        
+                        // Reset form
+                        inpName.value = '';
+                        inpDesc.value = '';
+                        inpLocation.value = '';
+                        inpReporter.value = '';
+                        setDefaultDate();
+                        
+                        renderItems();
+                        alert('Data berhasil disimpan!');
+                    } else {
+                        alert('Gagal menyimpan: ' + response.message);
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    alert('Gagal menyimpan data: ' + error.message);
+                })
+                .addItem(newItem);
+        }
+
+        // ============= HELPER ============
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function setDefaultDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            inpDate.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // ============= TOGGLE TYPE ============
+        function setActiveToggle(type) {
+            currentType = type;
+            if (type === 'lost') {
+                btnLost.classList.add('active');
+                btnFound.classList.remove('active');
+            } else {
+                btnFound.classList.add('active');
+                btnLost.classList.remove('active');
+            }
+            renderItems();
+        }
+
+        // ============= EVENT LISTENERS ============
+        btnLost.addEventListener('click', () => setActiveToggle('lost'));
+        btnFound.addEventListener('click', () => setActiveToggle('found'));
+        submitBtn.addEventListener('click', addItem);
+
+        // Enter key
+        document.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addItem(e);
+                }
+            });
+        });
+
+        // ============= INITIAL LOAD ============
+        setDefaultDate();
+        loadItemsFromServer();
+    })();
+</script>
+</body>
+</html>
